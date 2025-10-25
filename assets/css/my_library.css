@@ -1,0 +1,190 @@
+/* ==========================================================================
+   VERSALLES RPG - MY_LIBRARY.CSS (Estilo Steam)
+   ========================================================================== */
+
+/* Remove o padding superior do .site-content para a biblioteca "colar" no header */
+body.my_library-page .site-content {
+    padding-top: 0;
+}
+
+.library-steam-container {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Coluna 1 (fixa) | Coluna 2 (flexível) */
+    min-height: calc(100vh - 75px); /* Altura total (100% tela - altura do header) */
+    padding-top: 75px; /* Mesmo valor da altura do header */
+}
+
+/* --- 1. BARRA LATERAL (LISTA DE JOGOS) --- */
+.library-sidebar {
+    background: var(--deep-space-blue); /* Fundo escuro para a barra */
+    border-right: 1px solid rgba(232, 196, 104, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.sidebar-search-bar {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(232, 196, 104, 0.2);
+}
+
+.sidebar-search-bar input {
+    width: 100%;
+    background: var(--transparent-darker);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--bone-white);
+    font-size: 0.9rem;
+}
+.sidebar-search-bar input:focus {
+    outline: none;
+    border-color: var(--vintage-gold);
+}
+
+.game-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.game-list-item {
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--gray-whisper);
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game-list-item:hover {
+    background: var(--transparent-dark);
+    color: var(--bone-white);
+}
+
+.game-list-item.active {
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    font-weight: 600;
+    border-left: 4px solid var(--bone-white);
+    padding-left: calc(1.5rem - 4px);
+}
+
+.library-empty-message {
+    padding: 2rem;
+    text-align: center;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+.library-empty-message a {
+    color: var(--vintage-gold);
+}
+
+/* --- 2. CONTEÚDO PRINCIPAL (HERO) --- */
+.library-main-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: #000; /* Fundo preto para o banner */
+}
+
+#hero-banner {
+    width: 100%;
+    height: 400px; /* Altura do banner principal */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    box-shadow: inset 0 -150px 100px -50px rgba(10, 15, 30, 1); /* Sombra interna para fundir com o fundo */
+    transition: background-image 0.5s ease;
+}
+
+.hero-content {
+    position: relative;
+    padding: 2rem;
+    background: var(--deep-space-blue);
+    flex-grow: 1;
+}
+
+#hero-title {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    color: var(--vintage-gold);
+    text-shadow: 0 0 15px var(--gold-glow);
+    margin-bottom: 1rem;
+}
+
+#hero-description {
+    font-size: 1.1rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+    line-height: 1.7;
+    max-width: 800px;
+    margin-bottom: 2rem;
+}
+
+#hero-download-button {
+    /* Reutiliza o estilo do .submit-button */
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+#hero-download-button:hover {
+    background: #fff;
+    box-shadow: 0 0 20px var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+/* --- 3. RESPONSIVIDADE --- */
+@media (max-width: 992px) {
+    .library-steam-container {
+        grid-template-columns: 1fr; /* Coluna única no mobile */
+        min-height: 100vh;
+        padding-top: 70px; /* Altura do header mobile */
+    }
+
+    .library-sidebar {
+        /* Transforma a barra lateral em um dropdown horizontal */
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(232, 196, 104, 0.2);
+    }
+    
+    .sidebar-search-bar {
+        display: none; /* Esconde a busca no mobile por simplicidade */
+    }
+
+    .game-list {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .game-list-item {
+        border-bottom: none;
+        border-right: 1px solid var(--border-color);
+    }
+    .game-list-item.active {
+        border-left: none;
+        border-bottom: 4px solid var(--vintage-gold);
+        padding-bottom: calc(1rem - 4px);
+    }
+    
+    #hero-banner {
+        height: 250px;
+    }
+}

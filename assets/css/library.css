@@ -1,0 +1,189 @@
+/* ==========================================================================
+   VERSALLES RPG - LIBRARY.CSS
+   Estilos para a Estante Pessoal
+   ========================================================================== */
+
+/* --- 1. LAYOUT GERAL --- */
+.library-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-title {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    color: var(--vintage-gold);
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+
+/* --- 2. BARRA DE AÇÕES (FILTROS) --- */
+.library-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.library-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.library-filters .select-group {
+    min-width: 200px;
+}
+
+/* Reutiliza o estilo de <select> */
+.select-group select {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(234, 234, 234, 0.2);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--bone-white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* Reutiliza o estilo do form-group para o search */
+.search-group {
+    margin-bottom: 0;
+    min-width: 250px;
+}
+.search-group input {
+    padding: 18px 15px 10px 15px;
+    font-size: 0.9rem;
+}
+.search-group label {
+    top: 12px;
+    font-size: 0.9rem;
+}
+.search-group input:focus + label,
+.search-group input:not(:placeholder-shown) + label {
+    top: 5px;
+    font-size: 0.75rem;
+}
+
+
+/* --- 3. GRID DE ITENS DA BIBLIOTECA --- */
+.library-grid {
+    display: grid;
+    /* Grid responsivo para capas de livro */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem 1.5rem;
+}
+
+.library-empty-message {
+    font-weight: 200;
+    color: var(--gray-whisper);
+    text-align: center;
+    padding: 3rem 0;
+    grid-column: 1 / -1;
+    font-size: 1.1rem;
+}
+.library-empty-message a {
+    font-weight: 600;
+    color: var(--vintage-gold);
+}
+
+/* --- 4. O CARD DO ITEM (LIVRO) --- */
+.library-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--transparent-dark);
+    border-radius: 12px;
+    border: 1px solid transparent; /* Para o efeito de hover */
+    transition: all 0.3s ease;
+}
+.library-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-color: rgba(232, 196, 104, 0.2);
+}
+
+.library-card-image-link {
+    display: block;
+}
+.library-card-image {
+    width: 100%;
+    aspect-ratio: 3 / 4; /* Proporção de capa de livro */
+    
+    /* ***** AQUI ESTÁ A CORREÇÃO ***** */
+    object-fit: contain; /* Alterado de 'cover' para 'contain' */
+    background-color: #000; /* Adiciona fundo preto para o "letterbox" */
+    /* ***** FIM DA CORREÇÃO ***** */
+
+    border-radius: 12px 12px 0 0;
+}
+
+.library-card-content {
+    padding: 1rem;
+    flex-grow: 1; /* Garante que o footer fique alinhado */
+}
+
+.library-card-title {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--bone-white);
+    line-height: 1.4;
+}
+
+.library-card-footer {
+    padding: 0 1rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.library-download-button,
+.library-store-button {
+    flex-grow: 1; /* Faz os botões dividirem o espaço */
+    text-align: center;
+    padding: 0.6rem 0.5rem;
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.library-download-button {
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+}
+.library-download-button:hover {
+    background: #fff;
+    box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.library-store-button {
+    background: transparent;
+    border: 1px solid var(--vintage-gold);
+    color: var(--vintage-gold);
+}
+.library-store-button:hover {
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+}

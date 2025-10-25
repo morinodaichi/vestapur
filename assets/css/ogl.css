@@ -1,0 +1,55 @@
+/* assets/css/ogl.css */
+
+.ogl-section {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #1a1a2e;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    color: #e0e0e0;
+}
+
+.ogl-section h1 {
+    font-family: 'Cinzel Decorative', serif;
+    color: #E8C468;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.ogl-section p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.ogl-section ul {
+    list-style-type: disc;
+    margin-left: 40px;
+    margin-bottom: 20px;
+}
+
+.ogl-section li {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .ogl-section {
+        padding: 20px 15px;
+    }
+
+    .ogl-section h1 {
+        font-size: 2em;
+    }
+
+    .ogl-section p {
+        font-size: 1em;
+    }
+}

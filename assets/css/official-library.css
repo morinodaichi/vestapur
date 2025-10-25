@@ -1,0 +1,124 @@
+/* assets/css/official-library.css */
+
+.official-library-section {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #1a1a2e;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    color: #e0e0e0;
+}
+
+.official-library-section h1 {
+    font-family: 'Cinzel Decorative', serif;
+    color: #E8C468;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.official-library-section p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.systems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.system-card {
+    background-color: #2a2a4a;
+    border: 1px solid #3a3a5a;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.system-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.system-card h2 {
+    font-family: 'Cinzel', serif;
+    color: #E8C468;
+    font-size: 1.8em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.system-card p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.system-card ul {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.system-card li {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95em;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: #c0c0c0;
+    position: relative;
+    padding-left: 20px;
+}
+
+.system-card li::before {
+    content: '•';
+    color: #E8C468;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.system-card .button {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0 auto;
+    padding: 10px 20px;
+    background-color: #E8C468;
+    color: #1a1a2e;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: 'Cinzel', serif;
+    font-size: 1em;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.system-card .button:hover {
+    background-color: #d4b04c;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .official-library-section {
+        padding: 20px 15px;
+    }
+
+    .official-library-section h1 {
+        font-size: 2em;
+    }
+
+    .systems-grid {
+        grid-template-columns: 1fr;
+    }
+}

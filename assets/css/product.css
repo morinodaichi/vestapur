@@ -1,0 +1,224 @@
+/* ==========================================================================
+   VERSALLES RPG - PRODUCT.CSS
+   Estilos para a Página da Relíquia (Produto)
+   ========================================================================== */
+
+/* --- 1. LAYOUT GERAL --- */
+.product-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+/* --- 2. GRID PRINCIPAL (GALERIA + COMPRA) --- */
+.product-grid-main {
+    display: grid;
+    grid-template-columns: 1fr; /* Padrão mobile: uma coluna */
+    gap: 3rem;
+}
+@media (min-width: 992px) {
+    .product-grid-main {
+        grid-template-columns: 3fr 2fr; /* Galeria maior, info na direita */
+    }
+}
+
+/* --- 3. GALERIA DE IMAGENS --- */
+.product-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.gallery-main-image img {
+    width: 100%;
+    max-height: 700px;
+    object-fit: cover; /* Pode ser 'contain' se preferir ver a capa inteira */
+    border-radius: 16px;
+    border: 1px solid rgba(232, 196, 104, 0.2);
+}
+.gallery-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+}
+.thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(232, 196, 104, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.thumbnail:hover {
+    border-color: var(--vintage-gold);
+    transform: scale(1.05);
+}
+
+/* --- 4. INFORMAÇÕES DE COMPRA --- */
+.product-info {
+    position: sticky; /* Efeito "grudento" na sidebar */
+    top: 120px; /* (altura do header) + (espaço) */
+    align-self: start; /* Impede que estique */
+}
+.product-title {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    color: var(--vintage-gold);
+    line-height: 1.1;
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+.product-creator {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    color: var(--bone-white);
+    margin-top: 0.5rem;
+}
+.product-creator a {
+    color: var(--vintage-gold);
+    text-decoration: none;
+}
+.product-rating {
+    margin: 1.5rem 0;
+    font-size: 1.1rem;
+}
+.rating-stars {
+    color: var(--vintage-gold);
+    font-size: 1.3rem;
+}
+.rating-count {
+    color: var(--gray-whisper);
+    margin-left: 0.5rem;
+}
+.product-price {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--bone-white);
+    margin-bottom: 2rem;
+}
+.product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.product-buy-button, .product-wishlist-button {
+    /* Reutiliza o estilo do .submit-button */
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.product-buy-button {
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+}
+.product-buy-button:hover {
+    background: #fff;
+    box-shadow: 0 0 20px var(--gold-glow);
+    transform: translateY(-2px);
+}
+.product-wishlist-button {
+    background: var(--transparent-dark);
+    color: var(--bone-white);
+    border: 1px solid rgba(232, 196, 104, 0.2);
+}
+.product-wishlist-button:hover {
+    border-color: var(--vintage-gold);
+    color: var(--vintage-gold);
+}
+.product-meta {
+    margin-top: 2rem;
+    color: var(--gray-whisper);
+    font-weight: 200;
+}
+.product-meta h3 {
+    font-family: var(--font-title);
+    color: var(--bone-white);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* --- 5. GRID DE DETALHES (DESCRIÇÃO + AVALIAÇÕES) --- */
+.product-details-grid {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+@media (min-width: 992px) {
+    .product-details-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+.product-description p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    font-weight: 200;
+    white-space: pre-wrap; /* Preserva as quebras de linha da descrição */
+}
+
+/* --- 6. LISTA DE AVALIAÇÕES --- */
+.review-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.review-card {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+.review-card:last-child {
+    border-bottom: none;
+}
+.review-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.review-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+.review-username {
+    font-weight: 600;
+    color: var(--bone-white);
+}
+.review-rating {
+    margin-left: auto;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--vintage-gold);
+}
+.review-comment {
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+.product-all-reviews-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 2rem;
+    /* Reutiliza o estilo do .product-wishlist-button */
+    background: var(--transparent-dark);
+    color: var(--bone-white);
+    border: 1px solid rgba(232, 196, 104, 0.2);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.product-all-reviews-button:hover {
+    border-color: var(--vintage-gold);
+    color: var(--vintage-gold);
+}

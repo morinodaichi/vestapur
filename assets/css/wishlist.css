@@ -1,0 +1,184 @@
+/* ==========================================================================
+   VERSALLES RPG - WISHLIST.CSS
+   Estilos para a Arca dos Desejos
+   ========================================================================== */
+
+/* --- 1. LAYOUT GERAL --- */
+.wishlist-container {
+    max-width: 1000px; /* Mais estreito para uma lista focada */
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-title {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    color: var(--vintage-gold);
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+
+/* --- 2. ESTADO VAZIO --- */
+.wishlist-empty-message {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: var(--transparent-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+.wishlist-empty-message h2 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--bone-white);
+}
+.wishlist-empty-message p {
+    font-size: 1.1rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+    margin-top: 0.5rem;
+}
+.wishlist-empty-message a {
+    font-weight: 600;
+    color: var(--vintage-gold);
+}
+
+
+/* --- 3. LISTA DE ITENS --- */
+.wishlist-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* --- 4. O CARD DO ITEM --- */
+.wishlist-card {
+    display: grid;
+    /* Grid complexo para alinhamento perfeito em todas as telas */
+    grid-template-areas: 
+        "image info price"
+        "image info actions";
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    
+    background: var(--transparent-dark);
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+.wishlist-card:hover {
+    border-color: rgba(232, 196, 104, 0.2);
+    background-color: rgba(232, 196, 104, 0.05);
+}
+
+.wishlist-item-image-link {
+    grid-area: image;
+}
+.wishlist-item-image {
+    width: 80px;
+    height: 106px; /* Proporção ~3:4 */
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.wishlist-item-info {
+    grid-area: info;
+}
+.wishlist-item-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--bone-white);
+}
+.wishlist-item-title a {
+    color: inherit;
+    text-decoration: none;
+}
+.wishlist-item-title a:hover {
+    color: var(--vintage-gold);
+}
+.wishlist-item-creator {
+    font-size: 0.9rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+.wishlist-item-creator a {
+    color: inherit;
+    text-decoration: none;
+}
+.wishlist-item-creator a:hover {
+    text-decoration: underline;
+}
+
+.wishlist-item-price {
+    grid-area: price;
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    font-weight: 700;
+    justify-self: end; /* Alinha à direita */
+}
+
+.wishlist-item-actions {
+    grid-area: actions;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-self: end; /* Alinha à direita */
+}
+
+.wishlist-button {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.wishlist-button.add-to-cart {
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+}
+.wishlist-button.add-to-cart:hover {
+    background: #fff;
+}
+.wishlist-button.remove {
+    background: transparent;
+    color: var(--gray-whisper);
+}
+.wishlist-button.remove:hover {
+    background: rgba(255, 82, 82, 0.1);
+    color: #ff5252;
+}
+
+/* --- 5. RESPONSIVIDADE --- */
+@media (max-width: 600px) {
+    .wishlist-card {
+        grid-template-areas:
+            "image info"
+            "price actions";
+        grid-template-columns: auto 1fr;
+    }
+    .wishlist-item-price {
+        justify-self: start; /* Alinha à esquerda no mobile */
+        margin-top: 0.5rem;
+    }
+    .wishlist-item-actions {
+        flex-direction: row; /* Botões lado a lado */
+        justify-self: end;
+    }
+}

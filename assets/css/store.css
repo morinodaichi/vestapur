@@ -1,0 +1,183 @@
+/* ==========================================================================
+   VERSALLES RPG - STORE STYLESHEET
+   FILOSOFIA: "O MERCADO DE MARAVILHAS"
+   ========================================================================== */
+
+/* --- 1. ESTRUTURA PRINCIPAL DA LOJA --- */
+.store-container {
+    max-width: 1400px; /* Mais largo para acomodar o layout de dashboard */
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.store-header {
+    margin-bottom: 2rem;
+}
+.store-header h1 {
+    font-family: var(--font-title);
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-weight: 600;
+}
+.store-header h1 span {
+    color: var(--vintage-gold); /* "Bem-vindo, [Mori]!" */
+}
+
+
+/* --- 2. LAYOUT DE GRID PRINCIPAL --- */
+.store-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Padrão mobile: uma coluna */
+    gap: 2rem;
+}
+
+
+/* --- 3. BANNER DE DESTAQUE (HERO) --- */
+.featured-item-card {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), var(--medium-blue); /* Overlay + Fundo */
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Alinha o conteúdo na parte de baixo */
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(232, 196, 104, 0.2);
+}
+.featured-content h2 {
+    font-family: var(--font-epic);
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    color: #fff; /* Branco puro para máximo contraste na imagem */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    margin-bottom: 0.5rem;
+}
+.featured-content p {
+    font-weight: 200;
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+    color: var(--bone-white);
+    text-shadow: 0 1px 5px rgba(0,0,0,0.7);
+}
+.featured-buy-button {
+    padding: 0.8rem 1.5rem;
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.featured-buy-button:hover {
+    background: #fff;
+    transform: scale(1.05);
+}
+
+
+/* --- 4. LISTA SECUNDÁRIA (SIDEBAR) --- */
+.sidebar-list .widget-header h2 {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--vintage-gold);
+}
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.sidebar-item:last-child {
+    border-bottom: none;
+}
+.sidebar-item-thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+.sidebar-item-info h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--bone-white);
+    margin-bottom: 0.25rem;
+}
+.sidebar-item-info p {
+    font-size: 0.9rem;
+    color: var(--gray-whisper);
+}
+
+
+/* --- 5. CARROSSÉIS DE PRODUTOS --- */
+.store-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    padding: 0 0.5rem;
+}
+.store-section-header h2 {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+}
+.store-section-header a {
+    font-weight: 200;
+    font-size: 0.9rem;
+}
+.store-carousel {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto; /* A mágica do scroll horizontal */
+    padding: 0.5rem; /* Evita que a sombra seja cortada */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+.store-carousel::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+.product-card {
+    flex: 0 0 250px; /* Não encolhe, não estica, base de 250px */
+    width: 250px;
+    transition: transform 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+}
+.product-card-image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+.product-card-title {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--bone-white);
+}
+
+/* --- 6. MEDIA QUERIES (LAYOUT ADAPTATIVO) --- */
+
+/* Telas de Tablet */
+@media (min-width: 768px) {
+    .product-card {
+        flex-basis: 300px;
+        width: 300px;
+    }
+}
+
+/* Telas de Desktop */
+@media (min-width: 1024px) {
+    .store-grid {
+        /* Layout principal da referência NIKITIN */
+        grid-template-columns: 2fr 1fr; /* Coluna de destaque 2/3, sidebar 1/3 */
+    }
+}

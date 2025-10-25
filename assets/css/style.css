@@ -1,0 +1,645 @@
+/* ==========================================================================
+   VERSALLES RPG - STYLESHEET MESTRE (v2.3 - Header Mobile e Alinhamento)
+   FILOSOFIA: "PERFEIÇÃO ACIMA DE TUDO"
+   ========================================================================== */
+
+/* --- 0. FONTES E VARIÁVEIS DE ESTILO (A NOSSA BÍBLIA) --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@700&family=Poppins:wght@200;400;600&display=swap');
+
+:root {
+    /* Paleta de Cores Atmosférica */
+    --deep-space-blue: #0a0f1e;
+    --slate-blue: #4a5568;
+    --vintage-gold: #E8C468;
+    --gold-glow: rgba(232, 196, 104, 0.3);
+    --bone-white: #EAEAEA;
+    --gray-whisper: rgba(234, 234, 234, 0.5);
+    --transparent-dark: rgba(10, 15, 30, 0.2);
+    --transparent-darker: rgba(10, 15, 30, 0.8); /* Aumentada opacidade para menu mobile */
+
+    /* Tipografia */
+    --font-epic: 'Cinzel Decorative', serif;
+    --font-title: 'Cinzel', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+
+/* --- 1. FUNDAÇÃO E RESET GLOBAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--bone-white);
+    background-color: var(--deep-space-blue);
+    background-image: linear-gradient(145deg, var(--slate-blue) 0%, var(--deep-space-blue) 74%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ==========================================================================
+   2. TELA DE AUTENTICAÇÃO (O PORTAL)
+   ========================================================================== */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1.5rem;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--transparent-dark);
+    border-radius: 16px;
+    border: 1px solid rgba(232, 196, 104, 0.2);
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.logo-main {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 10vw, 3rem);
+    color: var(--vintage-gold);
+    letter-spacing: 2px;
+    line-height: 1;
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+.logo-sub {
+    font-family: var(--font-title);
+    font-size: clamp(0.8rem, 4vw, 1rem);
+    color: var(--vintage-gold);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-left: 8px;
+    opacity: 0.8;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+.form-group input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(234, 234, 234, 0.2);
+    border-radius: 8px;
+    padding: 20px 15px 8px 15px;
+    color: var(--bone-white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+.form-group label {
+    font-family: var(--font-body);
+    font-weight: 200;
+    font-size: 0.9rem;
+    color: var(--gray-whisper);
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    pointer-events: none;
+    transition: all 0.2s ease-out;
+}
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    top: 5px;
+    font-size: 0.75rem;
+    color: var(--vintage-gold);
+}
+.form-group input:focus,
+.form-group input:not(:placeholder-shown) {
+    border-color: var(--vintage-gold);
+}
+
+.submit-button {
+    width: 100%;
+    padding: 1rem;
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+.submit-button:hover, .submit-button:focus {
+    background: #fff;
+    box-shadow: 0 0 20px var(--gold-glow);
+    transform: translateY(-2px);
+}
+.footer-link {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    font-weight: 200;
+}
+.footer-link a {
+    color: var(--vintage-gold);
+    font-weight: 400;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+.footer-link a:hover {
+    border-bottom-color: var(--vintage-gold);
+    text-decoration: none;
+}
+
+
+/* ==========================================================================
+   3. LAYOUT PRINCIPAL (HEADER, FOOTER, CONTEÚDO)
+   ========================================================================== */
+#main-header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 1.5rem 2rem;
+    transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease, border-bottom-color 0.3s ease;
+    border-bottom: 1px solid transparent;
+}
+
+#main-header.scrolled {
+    background-color: var(--transparent-darker);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    border-bottom-color: rgba(232, 196, 104, 0.1);
+}
+
+.header-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    display: block;
+    /* REGRAS MODIFICADAS */
+    flex-shrink: 0; /* Impede que a logo encolha */
+    margin-right: 2rem; /* Espaço entre logo e navegação */
+}
+
+.header-logo img {
+    height: 45px;
+    width: auto;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(0 0 5px var(--gold-glow));
+}
+
+.header-logo:hover img {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px var(--gold-glow));
+}
+
+/* REGRAS MODIFICADAS para alinhar à esquerda e reduzir espaçamento */
+.main-navigation {
+    flex: 1; /* Ocupa o espaço disponível */
+    display: flex;
+    justify-content: flex-start; /* Alinha os links à esquerda */
+    gap: 1.5rem; /* Espaçamento entre os links (Reduzido de 2rem) */
+    overflow: hidden; /* Garante que não quebre linha em telas médias */
+}
+
+/* REGRAS MODIFICADAS para diminuir a fonte */
+.main-navigation a {
+    font-family: var(--font-title);
+    color: var(--bone-white);
+    font-size: 0.8rem; /* Fonte ainda menor (Era 0.85rem) */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.main-navigation a:hover {
+    color: var(--vintage-gold);
+    border-bottom-color: var(--vintage-gold);
+    text-decoration: none;
+}
+
+.site-content {
+    padding-top: 100px;
+    min-height: calc(100vh - 100px);
+}
+
+.main-footer {
+    background-color: var(--deep-space-blue);
+    border-top: 1px solid rgba(232, 196, 104, 0.2);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-links {
+    margin-bottom: 1rem;
+}
+
+.footer-links a {
+    color: var(--gray-whisper);
+    font-weight: 200;
+    margin: 0 1rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--vintage-gold);
+    text-decoration: none;
+}
+
+.footer-copyright p {
+    font-size: 0.9rem;
+    color: var(--gray-whisper);
+    opacity: 0.7;
+}
+
+
+/* ==========================================================================
+   4. COMPONENTES DE UI (MENU DO USUÁRIO)
+   ========================================================================== */
+.header-user-menu {
+    position: relative;
+    /* REGRAS MODIFICADAS */
+    flex-shrink: 0; /* Impede que o menu do usuário encolha */
+    display: flex;
+    justify-content: flex-end;
+    margin-left: 2rem; /* Espaço entre navegação e menu do usuário */
+}
+
+.user-avatar-button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.user-avatar-button img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--vintage-gold);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-avatar-button:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--gold-glow);
+}
+
+.user-dropdown-menu {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 120%;
+    background: var(--transparent-dark);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 12px;
+    border: 1px solid rgba(232, 196, 104, 0.2);
+    width: 250px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    z-index: 1001;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+
+.user-dropdown-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-user-info {
+    padding: 1rem;
+    text-align: center;
+}
+
+.dropdown-user-info strong {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.dropdown-user-info span {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: rgba(232, 196, 104, 0.2);
+    margin: 0.5rem 0;
+}
+
+.user-dropdown-menu a {
+    display: block;
+    padding: 0.8rem 1.5rem;
+    color: var(--bone-white);
+    font-size: 0.9rem;
+}
+
+.user-dropdown-menu a:hover {
+    background: rgba(232, 196, 104, 0.1);
+    text-decoration: none;
+    color: var(--vintage-gold);
+}
+
+.logout-link:hover {
+    background: rgba(255, 82, 82, 0.1);
+    color: #ff5252;
+}
+
+
+/* ==========================================================================
+   5. RESPONSIVIDADE E MENU MOBILE
+   ========================================================================== */
+.mobile-menu-toggle {
+    display: none; /* Escondido por padrão em telas grandes */
+    background: none;
+    border: none;
+    color: var(--vintage-gold);
+    font-size: 2em;
+    cursor: pointer;
+    z-index: 1100; /* Garante que fique acima do menu dropdown */
+}
+
+/* NOVAS REGRAS para o menu mobile dropdown */
+@media (max-width: 992px) {
+    .main-navigation {
+        display: none; /* Esconde a navegação horizontal */
+        position: absolute;
+        top: 100%; /* Posiciona abaixo do header */
+        left: 0;
+        width: 100%;
+        background-color: var(--transparent-darker); /* Fundo escuro */
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        flex-direction: column; /* Links em coluna */
+        padding: 1rem 0;
+        border-top: 1px solid rgba(232, 196, 104, 0.1);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        gap: 0; /* Remove o gap horizontal */
+    }
+
+    .main-navigation.active {
+        display: flex; /* Mostra o menu quando ativo */
+    }
+
+    .main-navigation a {
+        font-size: 1.1rem; /* Fonte maior no mobile */
+        padding: 1rem 2rem; /* Mais espaçamento vertical */
+        border-bottom: none; /* Remove a borda inferior */
+        text-align: center;
+        border-bottom: 1px solid rgba(232, 196, 104, 0.1); /* Divisor sutil */
+    }
+    .main-navigation a:last-child {
+        border-bottom: none;
+    }
+
+    .main-navigation a:hover {
+        background-color: rgba(232, 196, 104, 0.1); /* Fundo dourado sutil no hover */
+        border-bottom-color: rgba(232, 196, 104, 0.1);
+    }
+
+    .mobile-menu-toggle {
+        display: block; /* Mostra o botão hamburger */
+    }
+
+    /* Remove a largura base no mobile para logo e menu user */
+    .header-logo,
+    .header-user-menu {
+        flex-basis: auto;
+        margin-right: 0; /* Remove margens extras */
+        margin-left: 0;
+    }
+    
+    /* Garante que o menu do usuário não interfira no botão hamburger */
+     .header-user-menu {
+        margin-right: 1rem; /* Pequeno espaço antes do hamburger */
+     }
+}
+
+/* ==========================================================================
+   6. ESTILOS DA BIBLIOTECA (LIBRARY.PHP) - ESTILO STREAM
+   ========================================================================== */
+/* ... (Estilos da biblioteca permanecem os mesmos) ... */
+.official-library-section {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.official-library-section h1 {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--vintage-gold);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.official-library-section p {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    line-height: 1.6;
+    color: var(--bone-white);
+}
+
+.systems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.system-card {
+    background: var(--transparent-dark);
+    border-radius: 16px;
+    border: 1px solid rgba(232, 196, 104, 0.2);
+    padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.system-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.5);
+}
+
+.system-card a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.system-card img {
+    width: 100%;
+    height: 200px; /* Altura fixa para as capas */
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--vintage-gold);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.system-card:hover img {
+    transform: scale(1.02);
+}
+
+.system-card h2 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--vintage-gold);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 8px var(--gold-glow);
+}
+
+.system-card p {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--bone-white);
+    margin-bottom: 1.5rem;
+}
+
+.system-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.system-card ul li {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--gray-whisper);
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.system-card ul li::before {
+    content: '✦'; /* Um ícone sutil */
+    color: var(--vintage-gold);
+    position: absolute;
+    left: 0;
+}
+
+.system-card .button {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.system-card .button:hover {
+    background: #fff;
+    box-shadow: 0 0 20px var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+/* Estilos para páginas de detalhe do sistema */
+.system-detail-section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: var(--bone-white);
+}
+
+.system-detail-section h1 {
+    font-family: var(--font-epic);
+    font-size: clamp(3rem, 6vw, 5rem);
+    color: var(--vintage-gold);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-shadow: 0 0 20px var(--gold-glow);
+}
+
+.system-detail-section p {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+}
+
+/* Responsividade para a biblioteca */
+@media (max-width: 768px) {
+    .systems-grid {
+        grid-template-columns: 1fr; /* Uma coluna em telas menores */
+    }
+    .system-card {
+        padding: 1.5rem;
+    }
+    .system-card h2 {
+        font-size: 1.5rem;
+    }
+    .system-card img {
+        height: 180px;
+    }
+    .official-library-section h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+    .official-library-section p {
+        font-size: 1rem;
+    }
+}
+
+/* Regra de responsividade do header movida para a seção 5 */

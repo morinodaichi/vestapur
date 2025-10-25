@@ -1,0 +1,207 @@
+/* ==========================================================================
+   VERSALLES RPG - LFG.CSS
+   Estilos para a Taverna (Quadro de Avisos)
+   ========================================================================== */
+
+/* --- 1. LAYOUT GERAL --- */
+.lfg-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-title {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    color: var(--vintage-gold);
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+
+/* --- 2. BARRA DE AÇÕES (FILTROS) --- */
+.lfg-action-bar {
+    display: flex;
+    flex-wrap: wrap; /* Permite quebrar linha no mobile */
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.lfg-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.lfg-filters .select-group {
+    min-width: 200px;
+}
+/* Reutiliza o estilo de <select> do settings.css. Se não tiver, adicione: */
+.select-group select {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(234, 234, 234, 0.2);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--bone-white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.lfg-post-button {
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--vintage-gold);
+    color: var(--vintage-gold);
+    border-radius: 50px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.lfg-post-button:hover {
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    box-shadow: 0 0 20px var(--gold-glow);
+}
+
+/* --- 3. GRID DE CARTAZES --- */
+.lfg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.lfg-empty-message {
+    font-weight: 200;
+    color: var(--gray-whisper);
+    text-align: center;
+    padding: 3rem 0;
+    grid-column: 1 / -1; /* Ocupa todo o grid */
+}
+
+/* --- 4. O CARD DA CAMPANHA (A ESTRELA) --- */
+.game-card {
+    background: var(--transparent-dark);
+    border-radius: 16px;
+    border: 1px solid rgba(232, 196, 104, 0.2);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-color: var(--vintage-gold);
+}
+
+.game-card-banner {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem;
+    /* Overlay sutil para legibilidade */
+    box-shadow: inset 0 -60px 50px -20px rgba(10, 15, 30, 0.9);
+}
+
+.game-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.tag {
+    padding: 0.25rem 0.6rem;
+    background: var(--transparent-darker);
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+}
+
+.game-slots {
+    align-self: flex-end;
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    font-family: var(--font-title);
+    font-weight: 700;
+    border-radius: 5px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.9rem;
+}
+
+.game-card-content {
+    padding: 1.5rem;
+}
+
+.game-title {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    color: var(--vintage-gold);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+}
+.game-master, .game-system {
+    font-weight: 200;
+    color: var(--gray-whisper);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+.game-master strong {
+    font-weight: 600;
+    color: var(--bone-white);
+}
+
+.game-card-footer {
+    padding: 0 1.5rem 1.5rem;
+    margin-top: auto; /* Empurra o footer para baixo */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game-schedule {
+    font-size: 0.9rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+
+.game-apply-button {
+    /* Reutiliza o estilo do botão principal */
+    padding: 0.5rem 1rem;
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.game-apply-button:hover {
+    background: #fff;
+    box-shadow: 0 0 10px var(--gold-glow);
+}

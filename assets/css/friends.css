@@ -1,0 +1,173 @@
+/* ==========================================================================
+   VERSALLES RPG - FRIENDS.CSS
+   Estilos para a Taverna (Lista de Companheiros)
+   ========================================================================== */
+
+/* --- 1. LAYOUT GERAL --- */
+.friends-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-title {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    color: var(--vintage-gold);
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+
+/* --- 2. GRID DE CONTEÚDO --- */
+.friends-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Padrão mobile: uma coluna */
+    gap: 2rem;
+}
+
+@media (min-width: 992px) {
+    .friends-grid {
+        grid-template-columns: 2fr 1fr; /* Lista na esquerda, ações na direita */
+    }
+}
+
+/* --- 3. WIDGET DE ADICIONAR AMIGO --- */
+.form-description {
+    font-weight: 200;
+    color: var(--gray-whisper);
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+#add-friend-form .form-group input {
+    /* Reutiliza o estilo do formulário de login */
+    padding: 15px; /* Um pouco menor */
+}
+#add-friend-form .form-group label {
+    top: 10px;
+}
+#add-friend-form .form-group input:focus + label,
+#add-friend-form .form-group input:not(:placeholder-shown) + label {
+    top: 3px;
+    font-size: 0.75rem;
+}
+
+/* --- 4. LISTA DE AMIGOS E PEDIDOS --- */
+.friend-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.friend-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--deep-space-blue);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.friend-card:hover {
+    background-color: rgba(232, 196, 104, 0.05);
+    border-color: var(--vintage-gold);
+}
+
+.friend-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.friend-info {
+    flex-grow: 1;
+    overflow: hidden; /* Previne que o texto quebre o layout */
+}
+
+.friend-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--bone-white);
+    display: block;
+}
+
+.friend-status {
+    font-size: 0.9rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.friend-status.online {
+    color: #4CAF50; /* Verde "Online" */
+}
+.friend-status.offline {
+    color: #9E9E9E; /* Cinza "Offline" */
+}
+
+.friend-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.friend-button, .friend-button.view-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--transparent-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    color: var(--bone-white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+/* Ícones (Placeholder - substitua por SVGs ou Font Icons) */
+.icon-accept::before { content: '✔'; }
+.icon-decline::before { content: '✖'; }
+.icon-message::before { content: '✉'; }
+.icon-profile::before { content: '👤'; }
+
+.friend-button:hover {
+    color: var(--vintage-gold);
+    border-color: var(--vintage-gold);
+}
+
+.friend-button.accept:hover {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    color: #fff;
+}
+.friend-button.decline:hover {
+    background-color: #F44336;
+    border-color: #F44336;
+    color: #fff;
+}
+
+.empty-list-item {
+    font-weight: 200;
+    color: var(--gray-whisper);
+    text-align: center;
+    padding: 2rem 0;
+}

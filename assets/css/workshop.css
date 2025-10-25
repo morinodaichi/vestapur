@@ -1,0 +1,468 @@
+/* ==========================================================================
+   VERSALLES RPG - WORKSHOP.CSS (v3 - Estilo Comunidade Steam)
+   ========================================================================== */
+
+/* --- 1. LAYOUT GERAL --- */
+.workshop-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-title {
+    font-family: var(--font-epic);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    color: var(--vintage-gold);
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+
+/* --- 2. NAVEGAÇÃO POR ABAS --- */
+.workshop-nav {
+    display: flex;
+    gap: 1.5rem;
+    border-bottom: 1px solid rgba(232, 196, 104, 0.2);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.workshop-nav::-webkit-scrollbar { display: none; }
+
+.workshop-tab-link {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--gray-whisper);
+    text-decoration: none;
+    padding: 1rem 0.5rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+.workshop-tab-link:hover {
+    color: var(--bone-white);
+}
+.workshop-tab-link.active {
+    color: var(--vintage-gold);
+    border-bottom-color: var(--vintage-gold);
+}
+
+/* --- 3. CONTEÚDO DAS ABAS --- */
+.workshop-content-pane {
+    display: none; /* Escondido por padrão */
+    animation: fadeIn 0.5s ease;
+}
+.workshop-content-pane.active {
+    display: block; /* Visível */
+}
+
+/* --- 4. BARRA DE AÇÕES (FILTROS - DENTRO DA ABA 'ITENS') --- */
+.workshop-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+    background: var(--transparent-dark);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.workshop-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    flex-grow: 1; /* Ocupa espaço disponível */
+}
+
+.workshop-filters .select-group,
+.workshop-filters .search-group {
+    min-width: 200px;
+}
+
+/* Reutiliza estilos de select e search */
+.select-group select {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(234, 234, 234, 0.2);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--bone-white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+}
+.search-group {
+    margin-bottom: 0;
+}
+.search-group input {
+    padding: 18px 15px 10px 15px; font-size: 0.9rem;
+}
+.search-group label {
+    top: 12px; font-size: 0.9rem;
+}
+.search-group input:focus + label,
+.search-group input:not(:placeholder-shown) + label {
+    top: 5px; font-size: 0.75rem;
+}
+
+.workshop-upload-button {
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--vintage-gold);
+    color: var(--vintage-gold);
+    border-radius: 50px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Impede que o botão quebre linha */
+}
+.workshop-upload-button:hover {
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    box-shadow: 0 0 20px var(--gold-glow);
+}
+
+/* --- 5. GRID DE ITENS DA OFICINA --- */
+.workshop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Um pouco menor para caber mais */
+    gap: 1.5rem; /* Espaçamento menor */
+}
+
+.workshop-empty-message {
+    font-weight: 200;
+    color: var(--gray-whisper);
+    text-align: center;
+    padding: 3rem 0;
+    grid-column: 1 / -1;
+    font-size: 1.1rem;
+}
+.workshop-empty-message a {
+    color: var(--vintage-gold);
+}
+
+/* --- 6. O CARD DO ITEM (REVISADO) --- */
+.workshop-card {
+    text-decoration: none;
+    background: var(--transparent-dark);
+    border-radius: 12px; /* Menos arredondado */
+    border: 1px solid rgba(232, 196, 104, 0.1); /* Borda mais sutil */
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+.workshop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    border-color: rgba(232, 196, 104, 0.3);
+}
+
+.workshop-card-banner {
+    height: 160px; /* Mais baixo */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    /* Remover sombra interna por enquanto */
+    /* box-shadow: inset 0 -60px 50px -20px rgba(10, 15, 30, 0.9); */
+}
+
+.workshop-item-type {
+    padding: 0.25rem 0.6rem;
+    background: var(--transparent-darker);
+    border-radius: 5px;
+    font-size: 0.7rem; /* Menor */
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+    color: var(--bone-white);
+    position: absolute;
+    top: 0.75rem; /* Ajustado */
+    left: 0.75rem; /* Ajustado */
+}
+
+.workshop-card-content {
+    padding: 1rem; /* Menor padding */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column; /* Organiza título e autor verticalmente */
+}
+
+.workshop-card-title {
+    font-family: var(--font-title);
+    font-size: 1.1rem; /* Menor */
+    color: var(--bone-white); /* Menos destaque */
+    margin-bottom: 0.25rem; /* Menos espaço */
+    line-height: 1.3;
+    /* Limita o título a 2 linhas */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+.workshop-card-author {
+    font-weight: 200;
+    color: var(--gray-whisper);
+    font-size: 0.8rem; /* Menor */
+    margin-bottom: auto; /* Empurra o footer para baixo */
+}
+.workshop-card-author strong {
+    font-weight: 400; /* Menos bold */
+    color: var(--gray-whisper); /* Menos destaque */
+}
+.workshop-card-author a {
+    color: inherit;
+    text-decoration: none;
+}
+.workshop-card-author a:hover {
+    color: var(--vintage-gold);
+}
+
+
+.workshop-card-footer {
+    padding: 0.75rem 1rem; /* Menor padding */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* Menos espaço */
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border-color); /* Separador */
+}
+
+.workshop-stats {
+    font-size: 0.8rem; /* Menor */
+    font-weight: 400; /* Menos bold */
+    color: var(--gray-whisper);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.workshop-stats .icon-star {
+    color: var(--vintage-gold);
+    font-size: 1rem; /* Ícone um pouco maior */
+}
+.workshop-stats .icon-download {
+    color: var(--slate-blue);
+     font-size: 1rem;
+}
+
+.workshop-system-tag {
+    margin-left: auto; /* Joga a tag do sistema para a direita */
+    font-size: 0.7rem; /* Menor */
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    background-color: var(--slate-blue);
+    color: var(--bone-white);
+    white-space: nowrap;
+}
+
+/* Ícones (Placeholder - substitua por SVGs ou Font Icons) */
+.icon-star::before { content: '★'; }
+.icon-download::before { content: '↓'; }
+
+/* --- 7. PLACEHOLDERS PARA OUTRAS ABAS --- */
+.placeholder-content {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--gray-whisper);
+    font-weight: 200;
+}
+.placeholder-content h3 {
+    font-family: var(--font-title);
+    color: var(--bone-white);
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   WORKSHOP.CSS - Adições para a Aba de Discussões (v3)
+   ========================================================================== */
+
+/* --- 8. LAYOUT DO HUB DE DISCUSSÕES --- */
+.discussions-hub-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Padrão Mobile: Coluna única */
+    gap: 2rem;
+}
+
+@media (min-width: 992px) {
+    .discussions-hub-grid {
+        grid-template-columns: 3fr 1fr; /* Conteúdo principal | Barra Lateral */
+    }
+}
+
+/* --- 9. POSTS EM DESTAQUE --- */
+.featured-posts-section h2,
+.recent-posts-section h2 {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: var(--bone-white);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.featured-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.featured-post-card {
+    display: block;
+    text-decoration: none;
+    background: var(--transparent-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+.featured-post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    border-color: rgba(232, 196, 104, 0.3);
+}
+
+.featured-post-image {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+}
+
+.featured-post-info {
+    padding: 1rem;
+}
+
+.featured-post-info h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--bone-white);
+    margin-bottom: 0.5rem;
+    /* Limita título a 2 linhas */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.featured-post-info span {
+    font-size: 0.8rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+
+/* --- 10. POSTS RECENTES --- */
+.recent-posts-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Uma coluna por padrão */
+    gap: 1rem;
+}
+
+.recent-post-card {
+    display: block;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    background: var(--transparent-dark);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+.recent-post-card:hover {
+    background: rgba(232, 196, 104, 0.05);
+    border-color: rgba(232, 196, 104, 0.2);
+}
+
+.recent-post-card h4 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--bone-white);
+    margin-bottom: 0.5rem;
+}
+
+.recent-post-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 200;
+    color: var(--gray-whisper);
+}
+
+/* --- 11. BARRA LATERAL DE FILTROS --- */
+.discussions-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.create-topic-button {
+    /* Reutiliza estilo do botão principal */
+    display: block;
+    text-align: center;
+    padding: 1rem;
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.create-topic-button:hover {
+    background: #fff;
+    box-shadow: 0 0 20px var(--gold-glow);
+}
+
+/* Reutiliza o estilo de widget do perfil */
+.filter-widget .widget-header h2 {
+    font-size: 1rem; /* Menor */
+}
+.filter-widget .widget-body {
+    padding: 0.5rem 0; /* Menos padding vertical */
+}
+
+.filter-list {
+    list-style: none;
+    padding: 0; /* Removido padding padrão de UL */
+    margin: 0; /* Removido margin padrão de UL */
+}
+
+.filter-list li a {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    color: var(--gray-whisper);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+.filter-list li a:hover {
+    background: rgba(232, 196, 104, 0.05);
+    color: var(--vintage-gold);
+}
+/* Estilo para o filtro ativo (adicionar via JS depois) */
+.filter-list li a.active {
+    color: var(--vintage-gold);
+    font-weight: 600;
+}

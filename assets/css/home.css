@@ -1,0 +1,161 @@
+/* ==========================================================================
+   VERSALLES RPG - HOME.CSS (DASHBOARD DO AVENTUREIRO)
+   ========================================================================== */
+
+.home-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* --- 1. Seção de Boas-Vindas (Hero) --- */
+.home-hero {
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(232, 196, 104, 0.2);
+}
+.hero-title {
+    font-family: var(--font-epic);
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--bone-white);
+    line-height: 1.2;
+}
+.hero-username {
+    color: var(--vintage-gold);
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-weight: 200;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    color: var(--gray-whisper);
+    margin-top: 1rem;
+}
+
+/* --- 2. Grid de Acesso Rápido --- */
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+}
+.quick-card {
+    display: block;
+    text-decoration: none;
+    padding: 2rem;
+    border-radius: 16px;
+    background: var(--transparent-dark);
+    border: 1px solid rgba(232, 196, 104, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    
+    /* Imagens de fundo para dar vida */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+.quick-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(10, 15, 30, 0.8) 0%, rgba(10, 15, 30, 0.6) 100%);
+    transition: background 0.3s ease;
+}
+.quick-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-color: var(--vintage-gold);
+}
+.quick-card:hover::before {
+    background: linear-gradient(135deg, rgba(10, 15, 30, 0.6) 0%, rgba(10, 15, 30, 0.4) 100%);
+}
+
+/* Imagens de fundo (substitua por suas próprias imagens) */
+.card-campaigns { background-image: url('assets/img/bg-campaigns.jpg'); }
+.card-store { background-image: url('assets/img/bg-store.jpg'); }
+.card-profile { background-image: url('assets/img/bg-profile.jpg'); }
+.card-lfg { background-image: url('assets/img/bg-lfg.jpg'); }
+
+.quick-card h2 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--vintage-gold);
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+.quick-card p {
+    font-weight: 200;
+    color: var(--bone-white);
+    font-size: 1rem;
+    position: relative;
+}
+
+/* --- 3. Feed de Notícias --- */
+.section-header {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+}
+.section-header h2 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--bone-white);
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+.news-card {
+    background: var(--transparent-dark);
+    border-radius: 12px;
+    border: 1px solid rgba(232, 196, 104, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+.news-image-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+}
+.news-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+}
+.news-content {
+    padding: 1.5rem;
+}
+.news-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--vintage-gold);
+    color: var(--deep-space-blue);
+    border-radius: 50px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+.news-content h3 {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    color: var(--bone-white);
+    margin-bottom: 0.5rem;
+}
+.news-content p {
+    font-weight: 200;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--gray-whisper);
+}
